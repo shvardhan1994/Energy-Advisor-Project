@@ -16,7 +16,6 @@ from models.energy import DatabaseManager
 # Initialize database manager
 db_manager = DatabaseManager()
 
-# TODO: Implement get_weather_forecast tool
 @tool
 def get_weather_forecast(location: str, days: int = 3) -> Dict[str, Any]:
     """
@@ -50,11 +49,69 @@ def get_weather_forecast(location: str, days: int = 3) -> Dict[str, Any]:
             ]
         }
     """
-    # Mock weather API or call OpenWeatherMap or similar
-    
-    return 
+    try:
+        days = max(1, min(int(days), 7))
 
-# TODO: Implement get_electricity_prices tool
+        # Mock weather data: base values multiplied by weights.
+        seed = f"{location.lower().strip()}-{datetime.now().strftime('%Y-%m-%d')}"
+        rng = random.Random(seed)
+
+        # Condition weights: share of clear-sky solar irradiance that reaches the panels
+        condition_weights = {"sunny": 1.0, "partly_cloudy": 0.6, "cloudy": 0.3, "rainy": 0.1}
+        condition_probabilities = [0.4, 0.3, 0.2, 0.1]
+        base_temperature_c = 18.0
+        max_irradiance = 1000.0  # W/m2 at solar noon under clear sky
+
+        hourly = []
+        for day in range(days):
+            date = (datetime.now() + timedelta(days=day)).strftime("%Y-%m-%d")
+            day_condition = rng.choices(list(condition_weights), weights=condition_probabilities)[0]
+            day_temp_offset = rng.uniform(-4, 4)
+
+            for hour in range(24):
+                # Hour-to-hour variation around the day's condition
+                condition = day_condition if rng.random() > 0.2 else rng.choice(list(condition_weights))
+
+                # Temperature curve: coolest around 3:00, warmest around 15:00
+                daily_curve = -5 * math.cos((hour - 3) / 24 * 2 * math.pi)
+                temperature = base_temperature_c + day_temp_offset + daily_curve + rng.uniform(-1, 1)
+
+                # Solar irradiance: daylight 6:00-18:00, peak at noon
+                if 6 <= hour <= 18:
+                    hour_factor = 1 - abs(hour - 12) / 6
+                    irradiance = max_irradiance * hour_factor * condition_weights[condition]
+                else:
+                    irradiance = 0.0
+
+                hourly.append({
+                    "date": date,
+                    "hour": hour,
+                    "temperature_c": round(temperature, 1),
+                    "condition": condition,
+                    "solar_irradiance": round(irradiance, 1),
+                    "humidity": round(rng.uniform(40, 85)),
+                    "wind_speed": round(rng.uniform(2, 25), 1),
+                })
+
+        current_hour = datetime.now().hour
+        current = hourly[current_hour]
+
+        forecast = {
+            "location": location,
+            "forecast_days": days,
+            "current": {
+                "temperature_c": current["temperature_c"],
+                "condition": current["condition"],
+                "humidity": current["humidity"],
+                "wind_speed": current["wind_speed"],
+            },
+            "hourly": hourly,
+        }
+        return forecast
+    except Exception as e:
+        return {"error": f"Failed to get weather forecast: {str(e)}"} 
+
+
 @tool
 def get_electricity_prices(date: str = None) -> Dict[str, Any]:
     """
@@ -84,13 +141,51 @@ def get_electricity_prices(date: str = None) -> Dict[str, Any]:
     if date is None:
         date = datetime.now().strftime("%Y-%m-%d")
     
-    # Mock electricity pricing - in real implementation, this would call a pricing API
-    # Use a base price per kWh    
-    # Then generate hourly rates with peak/off-peak pricing
-    # Peak normally between 6 and 22...
-    # demand_charge should be 0 if off-peak
+    try:
+        # Validate the date format
+        datetime.strptime(date, "%Y-%m-%d")
 
-    return 
+        # Mock time-of-use pricing: a base price multiplied by a weight per period.
+        rng = random.Random(date)
+        base_price = 0.15  # USD per kWh
+
+        periods = {
+            "off_peak": {"weight": 0.6, "demand_charge": 0.0},   # 22:00-06:00
+            "mid_peak": {"weight": 1.0, "demand_charge": 0.02},  # 06:00-17:00
+            "peak": {"weight": 1.8, "demand_charge": 0.05},      # 17:00-22:00
+        }
+
+        hourly_rates = []
+        for hour in range(24):
+            if hour < 6 or hour >= 22:
+                period = "off_peak"
+            elif 17 <= hour < 22:
+                period = "peak"
+            else:
+                period = "mid_peak"
+
+            # Small daily variation of +/-5%
+            rate = base_price * periods[period]["weight"] * rng.uniform(0.95, 1.05)
+
+            hourly_rates.append({
+                "hour": hour,
+                "rate": round(rate, 4),
+                "period": period,
+                "demand_charge": periods[period]["demand_charge"],
+            })
+
+        prices = {
+            "date": date,
+            "pricing_type": "time_of_use",
+            "currency": "USD",
+            "unit": "per_kWh",
+            "hourly_rates": hourly_rates,
+        }
+        return prices
+    except ValueError:
+        return {"error": f"Invalid date '{date}'. Use the format YYYY-MM-DD."}
+    except Exception as e:
+        return {"error": f"Failed to get electricity prices: {str(e)}"} 
 
 @tool
 def query_energy_usage(start_date: str, end_date: str, device_type: str = None) -> Dict[str, Any]:

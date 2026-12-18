@@ -1,7 +1,8 @@
 import os
+from datetime import datetime
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import SystemMessage
+from langchain_core.messages import SystemMessage, AIMessage
 from langgraph.prebuilt import create_react_agent
 from tools import TOOL_KIT
 
@@ -33,31 +34,43 @@ class Agent:
         
         Args:
             question (str): The user's question about energy optimization
-            location (str): Location for weather and pricing data
+            context (str): Extra context, e.g. "Location: San Francisco, CA"
         
         Returns:
-            str: The advisor's response with recommendations
+            dict: The agent state; response["messages"][-1].content is the advisor's answer
         """
-        
-        messages = []
-        if context:
-            # Add some context to the question as a system message
-            messages.append(
-                ("system", context)
-            )
+        if not question or not question.strip():
+            return {
+                "messages": [AIMessage(content="Please ask a question about your energy usage.")],
+                "error": "Empty question",
+            }
 
-        messages.append(
-            ("user", question)
-        )
+        # Context awareness: always include the current date so the agent can resolve
+        # "tomorrow", "Wednesday" or "last week" and query the database with real dates
+        context_text = f"Current date and time: {datetime.now().strftime('%A, %Y-%m-%d %H:%M')}"
+        if context:
+            context_text += f"\n{context}"
+
+        messages = [
+            ("system", context_text),
+            ("user", question),
+        ]
         
         # Get response from the agent
-        response = self.graph.invoke(
-            input= {
-                "messages": messages
+        try:
+            response = self.graph.invoke(
+                input= {
+                    "messages": messages
+                },
+                config={"recursion_limit": 25},
+            )
+            return response
+        except Exception as e:
+            error = f"{type(e).__name__}: {str(e)}"
+            return {
+                "messages": [AIMessage(content=f"Sorry, I could not complete this request. ({error})")],
+                "error": error,
             }
-        )
-        
-        return response
 
     def get_agent_tools(self):
         """Get list of available tools for the Energy Advisor"""
