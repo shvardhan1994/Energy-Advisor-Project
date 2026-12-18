@@ -3,6 +3,7 @@ Tools for EcoHome Energy Advisor Agent
 """
 import os
 import json
+import math
 import random
 from datetime import datetime, timedelta
 from typing import Dict, Any
@@ -357,7 +358,7 @@ def search_energy_tips(query: str, max_results: int = 5) -> Dict[str, Any]:
             # Create vector store
             embeddings = OpenAIEmbeddings(
                 base_url="https://openai.vocareum.com/v1",
-                api_key=os.getenv("VOCAREUM_API_KEY")
+                api_key="voc-5O7eaoZycAYFfmxOLFs5i87qB74OZSRk5pduDdnq3yIxgW"
             )
             vectorstore = Chroma.from_documents(
                 documents=splits,
@@ -368,7 +369,7 @@ def search_energy_tips(query: str, max_results: int = 5) -> Dict[str, Any]:
             # Load existing vector store
             embeddings = OpenAIEmbeddings(
                 base_url="https://openai.vocareum.com/v1",
-                api_key=os.getenv("VOCAREUM_API_KEY")
+                api_key="voc-5O7eaoZycAYFfmxOLFs5i87qB74OZSRk5pduDdnq3yIxgW"
             )
             vectorstore = Chroma(
                 persist_directory=persist_directory,
