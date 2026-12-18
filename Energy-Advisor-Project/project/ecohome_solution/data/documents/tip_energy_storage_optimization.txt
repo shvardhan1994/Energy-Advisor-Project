@@ -1,0 +1,30 @@
+Energy Storage Optimization
+
+Home batteries store electricity when it is cheap or plentiful and release it when it is expensive. Good operating settings decide how much value a battery delivers.
+
+Time-of-use arbitrage
+Charge the battery during off-peak hours or from surplus solar, and discharge it during peak hours (often 17:00-22:00). The saving per kWh is roughly the peak rate minus the charging cost, minus round-trip losses.
+
+Solar self-consumption
+Store surplus midday solar production and use it in the evening instead of exporting it at a low rate. This is usually the most valuable mode where export rates are lower than retail rates.
+
+Round-trip efficiency
+Lithium-ion home batteries typically return 85-90% of the energy put into them. Only cycle the battery when the price difference between charging and discharging is larger than these losses.
+
+Backup reserve
+Keep a reserve, for example 20-30% of capacity, for power outages. Raise the reserve ahead of storms or forecast grid problems, and lower it when the grid is stable to free more capacity for savings.
+
+Weather-aware charging
+If tomorrow's forecast is cloudy, consider topping up the battery from the grid during off-peak hours tonight. If tomorrow is sunny, leave room for solar charging instead.
+
+Battery health
+Avoid keeping the battery at 100% for long periods and avoid frequent deep discharges where the manufacturer advises against it. Keep the battery within its recommended temperature range, typically in a shaded, ventilated location.
+
+EV as storage
+An electric vehicle's battery is often several times larger than a home battery. Smart charging already shifts EV demand to cheap hours. Vehicle-to-home systems, where supported, can also power the home during peak hours or outages.
+
+Thermal storage
+Water heaters and the building itself can store energy as heat or cold. Heating water during solar hours or pre-cooling the home before peak hours shifts demand without a battery.
+
+Sizing
+Size storage to cover typical evening peak consumption, not the whole day. Review monthly whether the battery reaches full charge and how much of it is used during peak hours.

@@ -1,0 +1,30 @@
+Smart Home Automation Tips
+
+Automation saves energy by doing the right thing at the right time without relying on people to remember.
+
+Schedule flexible loads
+Dishwashers, washing machines, dryers, pool pumps and water heaters can run at any time within a window. Use delay-start timers or smart plugs to run them during off-peak hours (often 22:00-06:00) or during the midday hours when solar panels produce the most.
+
+Price-aware automation
+Connect smart devices to time-of-use price signals. Rules such as "run the dishwasher when the rate is lowest" or "pause the pool pump during peak hours" shift consumption automatically. Many utilities and home energy apps publish next-day hourly prices.
+
+Solar-aware automation
+Trigger high-consumption devices when solar production exceeds household demand. For example, start the EV charger or water heater when export to the grid goes above a threshold. This raises self-consumption and reduces the amount of solar power sold back at a low rate.
+
+Occupancy and presence
+Use motion sensors and geofencing on phones to switch off lights, lower heating or raise cooling setpoints when nobody is home, and restore comfort shortly before people return.
+
+Smart thermostats
+Smart thermostats learn routines and apply setbacks automatically. Features such as pre-cooling before peak hours, remote control and energy reports typically save around 8-10% on heating and cooling.
+
+Phantom loads
+Standby power from TVs, game consoles, chargers and computer equipment can account for 5-10% of household electricity use. Smart plugs and power strips that cut power on a schedule eliminate this waste.
+
+Lighting
+Combine LED bulbs with motion sensors in hallways, garages and bathrooms, and with daylight sensors near windows. Schedule outdoor lights with sunset and sunrise times instead of fixed hours.
+
+Energy monitoring
+Whole-home energy monitors and smart meters show which devices use the most power and when. Review usage weekly to find devices that run longer than expected and to check that automations work.
+
+Keep it simple
+Start with the largest flexible loads (EV charging, HVAC, water heating, pool pump). A few well-chosen automations on these deliver most of the savings.

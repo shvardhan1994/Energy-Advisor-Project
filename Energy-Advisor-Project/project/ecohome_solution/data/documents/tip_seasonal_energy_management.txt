@@ -1,0 +1,31 @@
+Seasonal Energy Management
+
+Energy needs change through the year. Adjusting settings and habits with the seasons avoids paying for comfort you do not need.
+
+Summer
+- Set cooling to around 78°F (26°C) and raise it when away.
+- Pre-cool the home before peak price hours and let it drift a few degrees during the peak.
+- Use solar production in the afternoon for cooling and other loads.
+- Close blinds and curtains on south- and west-facing windows during the hottest hours.
+- Run heat-producing appliances such as ovens, dryers and dishwashers in the evening or early morning.
+- Run pool pumps during solar hours or off-peak hours, and reduce run time where water quality allows.
+
+Winter
+- Set heating to around 68°F (20°C) when awake and lower it at night and when away.
+- Open curtains on sunny days to let in solar heat and close them at night to keep it in.
+- Solar production is lower in winter because days are shorter and the sun is lower. Plan EV charging and other large loads for off-peak hours when solar output is limited.
+- Check weatherstripping and seal drafts before the heating season.
+- Reverse ceiling fans to run clockwise at low speed.
+
+Spring and autumn
+- Mild weather allows the HVAC system to rest: use natural ventilation in the morning and evening.
+- Schedule HVAC maintenance before the summer and winter peaks.
+- Clean solar panels after pollen season or dry, dusty periods.
+- Review the past season's energy bills and usage to set targets for the next one.
+
+Holidays and travel
+- Before travelling, set the thermostat to an away setting, set the water heater to vacation mode and unplug non-essential electronics.
+- Holiday lighting should use LEDs on timers.
+
+Weather-driven adjustments
+Check the weekly forecast. Heat waves and cold snaps raise both demand and, under dynamic tariffs, prices. Pre-cool or pre-heat ahead of extreme days, and move flexible loads to milder or sunnier days when possible.

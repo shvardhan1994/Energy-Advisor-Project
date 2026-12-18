@@ -1,0 +1,27 @@
+HVAC Optimization Strategies
+
+Heating and cooling are usually the largest share of a home's electricity use, so small changes to HVAC settings have a large effect on the bill.
+
+Thermostat setpoints
+In summer, set the thermostat to around 78°F (26°C) when at home and higher when away. In winter, around 68°F (20°C) when awake and lower while asleep or away. Each degree closer to the outdoor temperature reduces the load on the system.
+
+Setbacks while away or asleep
+Turning the thermostat back by 7-10°F (4-6°C) for about 8 hours a day can cut heating and cooling costs by up to around 10% per year. A smart or programmable thermostat applies these setbacks automatically.
+
+Pre-cooling and pre-heating before peak prices
+With time-of-use pricing, cool or heat the home before the peak period starts, for example by lowering the setpoint by 2-3°F between 14:00 and 17:00 on hot days. During the peak period (often 17:00-22:00), let the temperature drift up by 2-4°F. The building's thermal mass keeps it comfortable while the system runs less at the most expensive hours.
+
+Use solar hours for cooling
+On sunny afternoons, solar panels often produce the most power at the same time cooling demand is high. Running the air conditioner harder during solar production and easing off afterwards uses self-generated electricity instead of grid power.
+
+Fans and air circulation
+Ceiling fans let you raise the cooling setpoint by about 4°F with the same comfort. Fans cool people, not rooms, so switch them off in empty rooms. In winter, run ceiling fans clockwise at low speed to push warm air down.
+
+Maintenance
+Replace or clean air filters every 1-3 months; a clogged filter makes the system work harder. Have the system serviced once a year. Keep outdoor units clear of leaves and debris, and keep indoor vents unblocked.
+
+Heat pumps
+Heat pumps move heat instead of generating it and can deliver two to four units of heat per unit of electricity. Avoid large manual setpoint jumps with heat pumps, which can trigger less efficient auxiliary resistance heating.
+
+Building envelope
+Seal air leaks around doors, windows and ducts, and insulate the attic. Close blinds on sun-facing windows during hot afternoons and open them on sunny winter days for free heat.

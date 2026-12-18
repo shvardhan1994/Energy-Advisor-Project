@@ -1,0 +1,24 @@
+Renewable Energy Integration
+
+Getting the most value from rooftop solar means using as much of its output as possible inside the home.
+
+Self-consumption first
+Electricity you produce and use yourself is usually worth more than electricity exported to the grid, because export rates are often lower than retail prices. Shift flexible loads into solar hours, typically 10:00-15:00, when production peaks.
+
+Understand your production curve
+Solar output follows the sun: it starts after sunrise, peaks around solar noon and falls to zero after sunset. Output also depends on weather. On a cloudy day panels may produce 20-40% of a sunny day's output, and on a rainy day as little as 10%. Check the weather forecast and solar irradiance before scheduling large loads.
+
+EV charging with solar
+An electric vehicle is one of the largest flexible loads in a home. Charging during sunny midday hours can cover much of the energy with solar power. If the car is away during the day, charge during off-peak night hours instead and use solar for other loads. Level 2 chargers with solar-tracking modes adjust the charging rate to match surplus production.
+
+Water heating with solar
+Electric and heat-pump water heaters can heat a full tank during solar hours. The tank acts as thermal storage and keeps the water hot into the evening.
+
+Net metering and export rules
+Under net metering, exported energy offsets imported energy, sometimes at full retail value. Many newer tariffs pay less for exports or vary export rates by time. Check your tariff to decide whether storing, shifting or exporting surplus power gives the best value.
+
+System health
+Monitor daily production and compare it with expected output for the weather. A sudden drop on sunny days can mean dirty panels, shading from new obstructions or an inverter fault. Clean panels when dust or pollen builds up, and trim trees that shade them.
+
+Sizing and expansion
+When adding an EV, heat pump or battery, review whether the solar system still covers a meaningful share of annual consumption. Payback periods for residential solar commonly fall between 6 and 12 years, depending on local prices, incentives and sunlight.
